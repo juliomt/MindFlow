@@ -1,0 +1,285 @@
+:root {
+    --bg-color: #0f172a;
+    --text-main: #f8fafc;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    
+    /* Node Colors */
+    --node-color-1: #3b82f6; /* Blue */
+    --node-color-2: #8b5cf6; /* Purple */
+    --node-color-3: #ec4899; /* Pink */
+    --node-color-4: #10b981; /* Green */
+    --node-color-5: #f59e0b; /* Amber */
+    
+    --line-color: rgba(255, 255, 255, 0.2);
+    --toggle-color: #ffffff;
+    --bg-gradient-1: rgba(59, 130, 246, 0.15);
+    --bg-gradient-2: rgba(139, 92, 246, 0.15);
+}
+
+body.light-mode {
+    --bg-color: #ffffff;
+    --text-main: #0f172a;
+    --glass-bg: rgba(0, 0, 0, 0.05);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --line-color: rgba(0, 0, 0, 0.2);
+    --toggle-color: #0f172a;
+    --bg-gradient-1: rgba(59, 130, 246, 0.05);
+    --bg-gradient-2: rgba(139, 92, 246, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 15% 50%, var(--bg-gradient-1), transparent 25%),
+        radial-gradient(circle at 85% 30%, var(--bg-gradient-2), transparent 25%);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    transition: background-color 0.5s ease;
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Toolbar */
+.toolbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    border-radius: 100px;
+    width: 90%;
+    max-width: 800px;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn.primary {
+    background: #3b82f6;
+    color: white;
+}
+
+.btn.primary:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid var(--glass-border);
+}
+
+.btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Canvas Area */
+#canvas-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    cursor: grab;
+}
+
+#canvas-container:active {
+    cursor: grabbing;
+}
+
+#svg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    transform-origin: 0 0;
+}
+
+#nodes-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let pan events pass to container */
+    z-index: 20;
+    transform-origin: 0 0;
+}
+
+/* Nodes */
+.mind-node {
+    position: absolute;
+    padding: 8px 16px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    pointer-events: auto; /* Re-enable for nodes */
+    user-select: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.2s ease, transform 0.1s ease;
+    min-width: 100px;
+    text-align: center;
+    border: 2px solid transparent;
+}
+
+.mind-node.main-node {
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    min-width: 140px;
+    box-shadow: 0 0 40px 10px rgba(59, 130, 246, 0.7), 0 4px 15px rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.mind-node:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.mind-node.main-node:hover {
+    box-shadow: 0 0 50px 15px rgba(59, 130, 246, 0.9), 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.mind-node.selected {
+    border-color: white;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+.mind-node input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: inherit;
+    font-weight: 500;
+    text-align: center;
+    width: 100%;
+    outline: none;
+}
+
+.mind-node input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Lines */
+.link-line {
+    fill: none;
+    stroke: var(--line-color);
+    stroke-width: 3px;
+    transition: stroke 0.3s ease;
+}
+
+/* Color Picker */
+.color-picker {
+    position: absolute;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 30px;
+    z-index: 1000;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.color-picker.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px) scale(0.95);
+}
+
+.color-option {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    transition: transform 0.2s ease;
+}
+
+.color-option:hover {
+    transform: scale(1.2);
+    border-color: white;
+}
+
+/* Zoom Controls */
+.zoom-controls {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    z-index: 100;
+}
+
+#zoom-level {
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-width: 48px;
+    text-align: center;
+}
+
+/* Theme Toggle Sphere */
+.theme-toggle {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--toggle-color);
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.5s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.15);
+}

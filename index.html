@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMap App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- UI Toolbar -->
+    <div class="toolbar glass">
+        <h1 class="logo">MindFlow</h1>
+        <div class="actions">
+            <button id="btn-new" class="btn primary">Nuevo</button>
+            <button id="btn-add-main" class="btn primary">Añadir Principal</button>
+            <button id="btn-export" class="btn secondary">Exportar JSON</button>
+            <label for="input-import" class="btn secondary">Importar JSON</label>
+            <input type="file" id="input-import" accept=".json" style="display: none;">
+        </div>
+    </div>
+
+    <!-- Color Picker Popup -->
+    <div id="color-picker" class="color-picker glass hidden">
+        <div class="color-option" style="background-color: var(--node-color-1);" data-color="var(--node-color-1)"></div>
+        <div class="color-option" style="background-color: var(--node-color-2);" data-color="var(--node-color-2)"></div>
+        <div class="color-option" style="background-color: var(--node-color-3);" data-color="var(--node-color-3)"></div>
+        <div class="color-option" style="background-color: var(--node-color-4);" data-color="var(--node-color-4)"></div>
+        <div class="color-option" style="background-color: var(--node-color-5);" data-color="var(--node-color-5)"></div>
+    </div>
+
+    <!-- Theme Toggle Sphere -->
+    <div id="theme-toggle" class="theme-toggle" title="Cambiar Tema"></div>
+
+    <!-- Main Canvas Area -->
+    <div id="canvas-container">
+        <!-- SVG Layer for Links -->
+        <svg id="svg-layer"></svg>
+        
+        <!-- Nodes Layer -->
+        <div id="nodes-layer"></div>
+    </div>
+
+    <!-- Zoom Controls -->
+    <div class="zoom-controls glass">
+        <button id="btn-zoom-out" class="btn secondary" title="Alejar">-</button>
+        <span id="zoom-level">100%</span>
+        <button id="btn-zoom-in" class="btn secondary" title="Acercar">+</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
